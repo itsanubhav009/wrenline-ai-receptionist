@@ -7,7 +7,7 @@ AI Voice Receptionist for Clinics with Live In-Browser Demo
 Full-stack developer: UX, design system, Next.js build, tool-calling agent, safety layer, testing
 
 ## Project description (≤600)
-An AI phone receptionist for clinics, with a demo you can talk to in the browser. Web Speech recognition feeds a tool-calling agent built on the Anthropic SDK, replies come back as speech, and a canvas voice orb reacts to the real microphone level. Four tools — check slots, book, reschedule, look up an answer — and the server re-validates every booking, so no time is invented. Emergency phrases are matched in code before the model runs, sending the caller to 999 and alerting staff. After the call: a summary and the email the clinic receives, plus a dashboard of transcripts, outcomes and the knowledge base.
+An AI phone receptionist for clinics, with a demo you can talk to in the browser. Web Speech recognition feeds a tool-calling agent built on the Anthropic SDK, replies come back as speech, and a canvas voice orb reacts to the real microphone level. Four tools — check slots, book, reschedule, look up an answer — and the server re-validates every booking, so no time is invented. Emergency phrases are matched in code before the model runs, sending the caller to 999 and alerting staff. After the call: a summary, the email the clinic receives, and a dashboard of transcripts.
 
 ## Skills (5)
 1. Next.js

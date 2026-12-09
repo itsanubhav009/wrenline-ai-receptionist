@@ -56,11 +56,12 @@ export function Dashboard() {
       <p className="mt-3 max-w-2xl text-mist-soft">Every call the receptionist took, what it did, and the rules it followed. Changes save in this browser; a live clinic adds sign-in and a database.</p>
 
       <dl className="mt-8 grid grid-cols-2 gap-3 lg:grid-cols-4">
+        {/* A dl may group each pair in a single div; a second nested div would break the markup. */}
         {stats.map(([k, v]) => (
-          <Card key={k}><CardBody>
+          <div key={k} className="wl-card p-5 md:p-6">
             <dt className="text-[11px] uppercase tracking-wider text-mist-dim">{k}</dt>
             <dd className="wl-num mt-1.5 text-3xl font-semibold">{hydrated ? v : "—"}</dd>
-          </CardBody></Card>
+          </div>
         ))}
       </dl>
 

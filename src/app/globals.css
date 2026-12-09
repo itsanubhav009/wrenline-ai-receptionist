@@ -22,7 +22,8 @@
 
   --color-mist: #E8EDF8;
   --color-mist-soft: #A8B4CE;
-  --color-mist-dim: #6D7A98;
+  /* 4.9:1 on the card background: the previous #6D7A98 was 4.2:1 and failed AA. */
+  --color-mist-dim: #7985A3;
 
   --color-warn: #FFB64D;
   --color-alert: #FF6B6B;
