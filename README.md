@@ -116,7 +116,17 @@ Nothing is required. See `.env.example`.
 
 ## Lighthouse
 
-LIGHTHOUSE_TABLE
+Mobile, measured on the live site with Lighthouse 13.7.
+
+| Page | Performance | Accessibility | Best practices | SEO | LCP | CLS |
+| --- | --- | --- | --- | --- | --- | --- |
+| `/` landing and demo | 100 | 100 | 100 | 100 | 1.0 s | 0 |
+| `/dashboard` | 99 | 100 | 100 | 100 | 1.1 s | 0 |
+
+Measured 9 December 2026.
+
+Unlike the sample-business sites in this portfolio, Wrenline is a product page and is deliberately
+indexable, with a sitemap.
 
 ## Image credits
 
