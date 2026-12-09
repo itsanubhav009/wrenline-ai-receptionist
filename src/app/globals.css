@@ -1,0 +1,59 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/*
+ * Wrenline design system: night calm.
+ * A midnight gradient with a single aqua accent, Geist throughout.
+ * Dark by default: this is a product people look at in a dim clinic back office.
+ */
+@theme {
+  --color-night-900: #070B16;
+  --color-night-800: #0A0F1F;
+  --color-night-700: #0E1630;
+  --color-night-600: #13204A;
+  --color-night-500: #1B2C5E;
+  --color-night-400: #27407E;
+  --color-line: #1E2A4D;
+  --color-line-soft: #16203C;
+
+  --color-aqua: #3EE6C4;
+  --color-aqua-dim: #2BB69B;
+  --color-aqua-deep: #11705F;
+
+  --color-mist: #E8EDF8;
+  --color-mist-soft: #A8B4CE;
+  --color-mist-dim: #6D7A98;
+
+  --color-warn: #FFB64D;
+  --color-alert: #FF6B6B;
+
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SF Mono", monospace;
+
+  --ease-calm: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; scroll-padding-top: 88px; color-scheme: dark; }
+  body { background: var(--color-night-800); color: var(--color-mist); font-family: var(--font-sans); }
+  h1, h2, h3, h4 { letter-spacing: -0.025em; text-wrap: balance; font-weight: 600; }
+  ::selection { background: color-mix(in oklab, var(--color-aqua) 30%, transparent); }
+  :focus-visible { outline: 2px solid var(--color-aqua); outline-offset: 3px; border-radius: 4px; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 1ms !important; transition-duration: 1ms !important; scroll-behavior: auto !important; }
+  }
+}
+
+@layer components {
+  .wl-container { width: 100%; max-width: 1200px; margin-inline: auto; padding-inline: 20px; }
+  @media (min-width: 768px) { .wl-container { padding-inline: 36px; } }
+  .wl-num { font-variant-numeric: tabular-nums; }
+  .wl-eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--color-aqua); }
+  /* The midnight wash behind the hero and section breaks. */
+  .wl-wash { background:
+    radial-gradient(900px 520px at 18% -8%, #13204A 0%, transparent 62%),
+    radial-gradient(760px 460px at 88% 6%, #102A4E 0%, transparent 58%),
+    linear-gradient(180deg, #0A0F1F 0%, #070B16 100%); }
+  .wl-card { background: color-mix(in oklab, var(--color-night-700) 86%, transparent); border: 1px solid var(--color-line); border-radius: 1rem; }
+  .wl-glow { box-shadow: 0 0 0 1px color-mix(in oklab, var(--color-aqua) 22%, transparent), 0 18px 60px -24px color-mix(in oklab, var(--color-aqua) 45%, transparent); }
+}

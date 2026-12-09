@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Wrenline cover</title>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400&display=block" rel="stylesheet" />
+<style>
+  :root { --night-900:#070B16; --night-800:#0A0F1F; --night-700:#0E1630; --night-600:#13204A; --line:#1E2A4D; --aqua:#3EE6C4; --mist:#E8EDF8; --mist-soft:#A8B4CE; --mist-dim:#6D7A98; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 100%; height: 100%; }
+  body { background: var(--night-800); color: var(--mist); font-family: Geist, sans-serif; overflow: hidden; position: relative; }
+  .wash { position: absolute; inset: 0; background:
+    radial-gradient(900px 540px at 16% -8%, #13204A 0%, transparent 62%),
+    radial-gradient(780px 480px at 88% 8%, #102A4E 0%, transparent 58%),
+    linear-gradient(180deg, #0A0F1F 0%, #070B16 100%); }
+  .browser { position: absolute; background: var(--night-800); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; box-shadow: 0 40px 100px -40px rgba(0,0,0,.8), 0 0 0 1px rgba(62,230,196,.08); }
+  .browser .bar { height: 32px; background: var(--night-700); display: flex; align-items: center; gap: 6px; padding: 0 14px; border-bottom: 1px solid var(--line); }
+  .browser .bar i { width: 9px; height: 9px; border-radius: 50%; background: #243356; display: block; }
+  .browser .bar span { margin-left: 12px; font-size: 11px; color: var(--mist-dim); }
+  .browser img { display: block; width: 100%; }
+  .phone { position: absolute; padding: 10px; border-radius: 44px; background: #04070F; border: 1px solid var(--line); box-shadow: 0 46px 100px -36px rgba(0,0,0,.9); container-type: inline-size; }
+  .phone .scr { border-radius: 35px; overflow: hidden; background: var(--night-800); }
+  .phone .status { height: 11cqw; display: flex; align-items: center; justify-content: space-between; padding: 1cqw 8cqw 0 9cqw; font: 500 4cqw Geist; color: var(--mist); background: var(--night-800); }
+  .phone img { display: block; width: 100%; }
+  .pill { display: inline-flex; align-items: center; gap: 9px; padding: 9px 16px; border-radius: 999px; background: rgba(62,230,196,.08); border: 1px solid rgba(62,230,196,.22); font-weight: 500; font-size: 15px; color: var(--mist); }
+  .pill b { width: 7px; height: 7px; border-radius: 50%; background: var(--aqua); display: block; }
+  .mark { display: flex; align-items: center; gap: 11px; }
+  .eyebrow { font-size: 13px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--aqua); }
+  .mono { font-family: "Geist Mono", monospace; }
+</style>
+</head>
+<body>
+<script>
+const q = new URLSearchParams(location.search)
+const mode = q.get("mode") || "cover"
+const S = (n) => `../screenshots/${n}.png`
+const mark = (s = 40) => `<div class="mark">
+  <svg width="${s}" height="${s}" viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="#0E1630" stroke="#1E2A4D"/><g stroke="#3EE6C4" stroke-width="2.4" stroke-linecap="round"><path d="M9 20h1.5"/><path d="M15 14.5v11"/><path d="M20 11v18"/><path d="M25 16v8" opacity=".7"/><path d="M30 19.5v1" opacity=".5"/></g></svg>
+  <div style="font-size:${s * 0.6}px;font-weight:600;letter-spacing:-.03em;color:#E8EDF8">Wrenline</div></div>`
+const browser = (img, style, h, url = "wrenline-ai-receptionist.vercel.app") => `<div class="browser" style="${style}"><div class="bar"><i></i><i></i><i></i><span>${url}</span></div><div style="height:${h}px;overflow:hidden"><img src="${S(img)}"></div></div>`
+const phone = (img, style, h) => `<div class="phone" style="${style}"><div class="scr"><div class="status"><span>9:41</span><span>●●●</span></div><div style="height:${h}px;overflow:hidden"><img src="${S(img)}"></div></div></div>`
+const head = (code, title, sub) => `
+  <div class="wash" style="height:390px;bottom:auto"></div>
+  <div style="position:absolute;left:96px;top:66px;right:96px">
+    <div style="display:flex;justify-content:space-between;align-items:center">${mark(36)}<p class="eyebrow">${code} · booleanworks.com</p></div>
+    <h1 style="font-size:58px;font-weight:600;line-height:1.05;letter-spacing:-.035em;margin-top:32px;max-width:1300px">${title}</h1>
+    <p style="font-size:21px;line-height:1.45;margin-top:12px;color:var(--mist-soft);max-width:1180px">${sub}</p>
+  </div>`
+let html = ""
+if (mode === "cover") {
+  html = `<div class="wash"></div>
+  <div style="position:absolute;left:84px;top:84px;width:520px">
+    ${mark(46)}
+    <p class="eyebrow" style="margin-top:58px">AI voice receptionist for clinics</p>
+    <h1 style="font-size:64px;font-weight:600;line-height:1.04;letter-spacing:-.038em;margin-top:18px">The phone stops being the <span style="color:var(--aqua)">bottleneck</span>.</h1>
+    <p style="font-size:20px;line-height:1.55;margin-top:24px;color:var(--mist-soft)">Answers every call, books from the real diary with tool calls, and hands over the moment a caller needs a person.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:30px">
+      <span class="pill"><b></b>Talk to it in the browser</span><span class="pill"><b></b>4 tools, 0 invented times</span><span class="pill"><b></b>Emergency safety in code</span>
+    </div>
+    <p class="mono" style="margin-top:26px;font-size:12px;color:var(--mist-dim)">check_slots → book → summary email</p>
+  </div>
+  ${browser("desktop-demo-booked", "left:648px;top:84px;width:870px", 520)}
+  ${browser("desktop-dashboard", "left:736px;top:654px;width:782px", 462)}
+  ${phone("mobile-demo-summary", "left:548px;top:548px;width:252px", 512)}`
+} else if (mode === "fiverr" || mode === "og") {
+  const og = mode === "og"
+  html = `<div class="wash"></div>
+  <div style="position:absolute;left:56px;top:${og ? 56 : 72}px;width:${og ? 424 : 462}px">
+    ${mark(og ? 36 : 40)}
+    <p class="eyebrow" style="margin-top:${og ? 40 : 54}px;font-size:12px">AI voice receptionist for clinics</p>
+    <h1 style="font-size:${og ? 46 : 52}px;font-weight:600;line-height:1.05;letter-spacing:-.035em;margin-top:14px">The phone stops being the <span style="color:var(--aqua)">bottleneck</span>.</h1>
+    <p style="font-size:${og ? 17 : 18}px;line-height:1.5;margin-top:16px;color:var(--mist-soft)">Answers, books from your diary, and never plays doctor.</p>
+  </div>
+  ${browser("desktop-demo-booked", `left:${og ? 500 : 542}px;top:${og ? 58 : 72}px;width:${og ? 660 : 712}px`, og ? 408 : 464)}
+  ${phone("mobile-demo-booked", `left:${og ? 962 : 1036}px;top:${og ? 248 : 296}px;width:${og ? 190 : 208}px`, og ? 330 : 400)}`
+} else if (mode === "dribbble") {
+  html = `<div class="wash"></div>
+  <div style="position:absolute;inset:0;background:radial-gradient(880px 580px at 78% 8%, rgba(62,230,196,.16), transparent)"></div>
+  ${browser("desktop-demo-emergency", "left:70px;top:84px;width:930px", 572)}
+  ${browser("desktop-dashboard-knowledge", "left:186px;top:644px;width:876px", 488)}
+  ${phone("mobile-demo-offered", "left:1104px;top:84px;width:392px", 700)}
+  <div style="position:absolute;left:1104px;top:946px">${mark(46)}</div>`
+} else if (mode === "frame") {
+  html = `${head(q.get("code"), q.get("title"), q.get("sub"))}
+  <div style="position:absolute;left:0;right:0;bottom:0;height:630px;background:var(--night-900)"></div>
+  ${browser(q.get("shot"), "left:96px;top:330px;width:1408px", 832)}`
+} else if (mode === "phones") {
+  const shots = q.get("shots").split(",")
+  html = `${head(q.get("code"), q.get("title"), q.get("sub"))}
+  <div style="position:absolute;left:0;right:0;bottom:0;height:630px;background:var(--night-900)"></div>
+  ${shots.map((s, i) => phone(s, `left:${150 + i * 460}px;top:${i === 1 ? 320 : 360}px;width:380px`, 760)).join("")}`
+}
+document.body.innerHTML = html
+</script>
+</body>
+</html>
